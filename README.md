@@ -30,3 +30,5 @@ research-factory plan --request problems/P1/requests/ackley_request.md --trials 
 Review the saved plan and the method in its protocol. The CLI requires explicit approval of that exact plan before execution. Creating this repository and draft setup does not execute it.
 
 The shared orchestration and trusted P1 runner live in the factory repository at `src/research_factory/`. The P1 repository owns the benchmark definition, request, protocol, agent instructions, and human-readable experiment history.
+
+Track the P1 run and subsequent methodology changes in [GitHub Issue #1](https://github.com/jonmui28/P1/issues/1).
