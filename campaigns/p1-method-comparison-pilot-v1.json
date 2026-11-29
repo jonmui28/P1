@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "charter_id": "p1-method-comparison-pilot-v1",
+  "experiment_id": "ackley-optimization",
+  "request_path": "requests/ackley_request.md",
+  "goal": {
+    "question": "Does differential evolution outperform global uniform search on two-dimensional Ackley at a matched 250-evaluation budget, and what might explain a failure to improve?",
+    "primary_metric": "best_objective",
+    "interpretation_limit": "This is a small synthetic pilot. Three paired seeds and one optional budget diagnostic cannot prove general optimizer superiority or a unique failure mechanism."
+  },
+  "authority": {
+    "execution": "local",
+    "network_access": false,
+    "remote_execution": false,
+    "source_changes": false,
+    "github_writes": false,
+    "methods": [
+      "uniform_random",
+      "differential_evolution"
+    ],
+    "bounds": {
+      "x": [
+        -5.0,
+        5.0
+      ],
+      "y": [
+        -5.0,
+        5.0
+      ]
+    }
+  },
+  "limits": {
+    "max_runs": 8,
+    "max_total_evaluations": 2500,
+    "max_evaluations_per_run": 500
+  },
+  "design": {
+    "type": "paired_methods",
+    "seeds": [
+      21,
+      22,
+      23
+    ],
+    "trials_per_method": 250,
+    "clear_pilot_gap": 0.5,
+    "diagnostic_seed": 24,
+    "diagnostic_trials": 500,
+    "decision_rule": "After three 250-evaluation pairs, stop if the same method wins every pair and the absolute median paired gap is at least 0.5. Otherwise compare both methods once more at 500 evaluations to probe budget sensitivity, then stop.",
+    "diagnostics": "Inspect best-so-far trajectories and sampled-point coverage. Treat explanations as hypotheses until tested."
+  },
+  "stopping": {
+    "stop_on_clear_pilot_signal": true,
+    "stop_after_diagnostic_pair": true,
+    "stop_on_invalid_evidence": true,
+    "stop_on_budget_exhaustion": true
+  },
+  "escalation": "Ask the researcher before changing code, algorithm parameters, method family, domain, budget, execution location, or claiming a unique mechanism.",
+  "framework_version": "0.4.0"
+}
