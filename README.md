@@ -1,34 +1,15 @@
-# P1 — Adaptive Ackley optimization benchmark
+# P1: adaptive Ackley benchmark
 
-P1 is the second independently versioned problem repository. It extends the P0 workflow check from a convex objective to a multimodal landscape, then uses a predeclared result rule to choose a materially different follow-up method.
+This independent research repository owns the P1 problem definition, protocol, agent guidance, request, trusted experiment plugin, and results history. Open `P1.code-workspace` in the neighboring `Agentic-Research-Workspace` folder to work on P1 beside the shared factory repository.
 
-## Problem files
+The plugin in `src/p1_problem/` implements `ackley-optimization` and a predeclared deterministic adaptation rule. The factory package provides generic planning, approval, execution, and MLflow tracking. This benchmark is a workflow test, not a model-backed scientific analysis.
 
-- [`problem.md`](problem.md) defines the Ackley objective, domain, hypothesis, and decision rule.
-- [`protocol.md`](protocol.md) describes the baseline and how results determine the next method.
-- [`requests/ackley_request.md`](requests/ackley_request.md) is the canonical request for drafting a plan.
-- [`agent_instructions.md`](agent_instructions.md) records P1-specific review and adaptation behavior.
-- [`experiment_history.md`](experiment_history.md) is the result log; it is intentionally empty until an approved experiment runs.
-
-## Baseline plan
-
-The first run is a 250-evaluation global uniform-random search with seed 17 over `x,y ∈ [-5,5]`. The problem tests whether the workflow records a result and then drafts a follow-up that responds to it:
-
-- If the best objective is greater than 1.0, keep the full domain and switch to differential evolution.
-- If it is 1.0 or less, use uniform sampling in a narrower region around the best point.
-
-The 1.0 threshold is a predeclared workflow decision boundary, not a statistical guarantee or a claim that either method is generally superior. The current agents implement this rule deterministically; no model-backed researcher is configured.
-
-## Prepare the draft plan
-
-From the factory repository root:
+Install both editable packages in the `agentic-research-factory` Conda environment. Then draft a plan:
 
 ```powershell
-research-factory plan --request problems/P1/requests/ackley_request.md --trials 250 --seed 17
+research-factory plan --request C:\Users\jonmu\Documents\Agentic-Research-Workspace\P1\requests\ackley_request.md --trials 250 --seed 17
 ```
 
-Review the saved plan and the method in its protocol. The CLI requires explicit approval of that exact plan before execution. Creating this repository and draft setup does not execute it.
+The plan is saved in this repository's ignored `plans/` folder. Review it, then use `research-factory approve --plan <plan-path>` and `research-factory run --plan <plan-path>` when ready. Each iteration requires fresh approval. P1 changes are tracked in [GitHub Issue #1](https://github.com/jonmui28/P1/issues/1).
 
-The shared orchestration and trusted P1 runner live in the factory repository at `src/research_factory/`. The P1 repository owns the benchmark definition, request, protocol, agent instructions, and human-readable experiment history.
-
-Track the P1 run and subsequent methodology changes in [GitHub Issue #1](https://github.com/jonmui28/P1/issues/1).
+Earlier plans and runs have been moved here as historical records; the earlier shared MLflow store is archived beside the project repositories in `legacy-mlflow/`. New runs use this project's own `mlflow/` store. Historical schema 1/2 plans must be redrafted with the installed plugin before any new execution.
